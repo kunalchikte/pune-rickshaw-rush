@@ -1,0 +1,19 @@
+{
+  "name": "pune-rickshaw-rush",
+  "version": "1.0.0",
+  "description": "A 3D browser game: get an IT employee from Swargate to Hinjewadi through Pune traffic before the meeting starts.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "node build.mjs --serve",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@fontsource/baloo-2": "^5.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

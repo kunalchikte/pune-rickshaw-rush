@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pune Rickshaw Rush</title>
+<meta name="claude:search" content="A 3D browser driving game set in a colourful low-poly Pune. The player steers a black and yellow auto-rickshaw through buses, scooters, potholes and a cow to get an IT employee to Hinjewadi on time, then gets a fare receipt.">
+<meta name="description" content="10 km in Pune takes 33 minutes. Can you beat it? A free 3D rickshaw game that runs in your browser.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17120d">
+<style>/*CSS*/</style>
+</head>
+<body>
+<canvas id="c" aria-label="Pune Rickshaw Rush game view"></canvas>
+
+<div id="hud" hidden>
+  <div class="top">
+    <div class="meter"><small>Fare</small><b id="fare">₹0</b></div>
+    <div class="route" id="route"><i></i>
+      <em><svg viewBox="0 0 30 30"><path d="M4 21V11q0-5 6-5h10q3 0 4 4l3 8v3z" fill="#ffc21a" stroke="#17120d" stroke-width="2.4"/><path d="M4 15h22l1 3v3H4z" fill="#17120d"/><path d="M12 9h8l2 5H12z" fill="#dff3ff"/><circle cx="9" cy="22" r="4" fill="#17120d" stroke="#fff3d6" stroke-width="1.6"/><circle cx="22" cy="22" r="4" fill="#17120d" stroke="#fff3d6" stroke-width="1.6"/></svg></em>
+    </div>
+    <div class="meter time" id="timebox"><small>Meeting in</small><b id="time">95</b></div>
+  </div>
+  <div class="mood">
+    <svg viewBox="0 0 44 44" id="face"><circle cx="22" cy="22" r="19" fill="#c98a56" stroke="#17120d" stroke-width="3"/><path d="M4 19Q6 3 22 3t18 16q-8-8-18-8T4 19z" fill="#17120d"/><circle cx="15" cy="22" r="2.6" fill="#17120d"/><circle cx="29" cy="22" r="2.6" fill="#17120d"/><path id="mouth" d="M13 29q9 8 18 0" fill="none" stroke="#17120d" stroke-width="3.2" stroke-linecap="round"/></svg>
+    <div class="bar" role="img" aria-label="Passenger mood"><i id="moodbar"></i></div>
+    <div class="say" id="say"></div>
+  </div>
+  <div class="zone" id="zone"><div><b></b><span></span></div></div>
+  <div class="pops" id="pops"></div>
+  <div class="patya" id="patya"><b></b><span></span></div>
+  <div class="speed"><b id="speed">0</b>km/h</div>
+  <div class="pads">
+    <div>
+      <button id="bL" aria-label="Steer left"><svg viewBox="0 0 34 34"><path d="M23 5L9 17l14 12z" fill="currentColor"/></svg></button>
+      <button id="bR" aria-label="Steer right"><svg viewBox="0 0 34 34"><path d="M11 5l14 12-14 12z" fill="currentColor"/></svg></button>
+    </div>
+    <div>
+      <button id="bB">Brake</button>
+      <button id="bH">Horn</button>
+    </div>
+  </div>
+</div>
+
+<button id="mute" aria-label="Sound on or off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="waves" d="M16.5 8.5q3 3.500 0 7M19 6q5 6 0 12"/></svg></button>
+
+<section id="menu" class="screen" hidden>
+  <div>
+    <h1><span>Pune</span><span class="b">Rickshaw</span><span>Rush</span></h1>
+    <p class="sub">10 km in Pune takes 33 minutes.<br>Can you beat it?</p>
+  </div>
+  <div>
+    <button class="go" id="play">Start the meter</button>
+    <p class="how" id="how"></p>
+    <p class="best" id="best"></p>
+  </div>
+</section>
+
+<section id="over" class="screen" hidden>
+  <img id="receipt" alt="Your fare receipt">
+  <div class="row">
+    <button class="go" id="again">Drive again</button>
+    <button class="alt" id="share" hidden>Share receipt</button>
+  </div>
+</section>
+
+<div id="load">Calling a rickshaw...</div>
+<script>/*JS*/</script>
+</body>
+</html>
